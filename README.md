@@ -8,6 +8,21 @@ The `reminderEnabled` setting gates the `SCREEN_DUE` job. When the flag is off, 
 
 Website: https://imrandev.bd
 
+## Features
+
+- **SCREEN_DUE.** The job walks scheduled rows. When today is within 30 days of the next-due date and reminderEnabled is on, it opens a reminder and leaves a notice.
+- **CSV for the book.** Staff with export permission can download the screening name, next-due date, window, status, and holder. The file is a ledger, not an image set.
+- **What it does.** Each feature stays inside names, dates, reminders, and the office around them.
+- **How it works.** On the desk, choose New screening. Type the screening name and pick the next-due date. Status starts as scheduled.
+- **The window does the comparing.** A reminder is due when today is within 30 days of that date. Thirty-one days or more ahead is later. The comparison counts calendar days, not hours.
+- **SCREEN_DUE writes the reminder.** If reminderEnabled is on, the job opens one reminder for that date and notifies the desk. If the flag is off, the date still shows and no reminder row is written.
+- **You confirm it with the clinic.** The page repeats one instruction: confirm the date with your clinic. Mark the row done when the visit is finished so the open reminder closes.
+- **A name and a next-due date.** Staff type the screening name the clinic already uses, then pick the next date. The book stores those two facts and nothing clinical underneath them.
+- **Due inside 30 days.** A reminder is due when today is within 30 days of that date. A date farther ahead stays on the later list until the window reaches it.
+- **The reminderEnabled flag.** Turn the flag off and the SCREEN_DUE job stops writing reminder rows. The dates stay on the desk so the book does not go blank.
+- **Roles with a hard edge.** Administrators, staff, and chart holders each have a login. Staff cannot edit roles and cannot delete users.
+- **Words and dates only.** The date book does not open films, photos, or lab pictures. It does not interpret them, and it does not diagnose.
+
 ## Stack
 
 Next.js 15 App Router, TypeScript, Tailwind CSS, Prisma with SQLite, bcryptjs passwords, and jose httpOnly JWT sessions. Roles are ADMIN, STAFF, and USER.
